@@ -20,7 +20,7 @@ header{
     text-align: center;
 }
 
-header.container{
+header .container{
     max-width: 1400px;
     margin: 0 auto;
     padding: 5px 10px;
@@ -46,9 +46,6 @@ header a{
 
 .home {
   padding: 20px;
-}
-
-.home {
   display: grid;
   grid-template-columns: 3fr 1fr; /* 3:1 layout */
   gap: 20px;
@@ -64,7 +61,6 @@ header a{
 .appliance-details{
     background-color: #f0f0f0;
     padding: 20px;
-    margin:20px 0;
     border-radius: 8px;
     position: relative;
     box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
@@ -82,16 +78,28 @@ header a{
     color: #333;
 }
 
-.appliance-details span{
+.appliance-details span {
     position: absolute;
-    top: 20px;
-    right: 20px;
-    cursor: pointer;
-    background-color: var(--error);
-    color: #333;
-    padding: 5px 10px;
+    top: 15px;
+    right: 15px;
+
+    width: 50px;
+    height: 50px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
     border-radius: 50%;
     font-size: 0.8rem;
+    font-weight: bold;
+
+    color: #fff;
+}
+
+.appliance-details:hover {
+    transform: scale(1.02);
+    transition: 0.2s;
 }
 
 label , input{
@@ -140,12 +148,53 @@ div.error{
 }
 
 .status-on {
-  color: green;
-  font-weight: bold;
+    background-color: green;
+    font-weight: bold;
 }
 
 .status-off {
-  color: red;
-  font-weight: bold;
+    background-color: red;
+    font-weight: bold;
 }
 
+.graph-container {
+  margin-top: 25px;
+  padding: 20px;
+
+  background: #ffffff;
+  border-radius: 10px;
+
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  animation: fadeIn 0.4s ease-in;
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.graph-container h2 {
+  margin-bottom: 15px;
+  color: #333;
+  font-weight: 600;
+}
+
+.graph-box {
+  width: 100%;
+  height: 300px;
+
+  padding: 10px;
+  border-radius: 8px;
+
+  background: #fafafa;
+}
+
+.graph-container:hover {
+  transform: scale(1.01);
+  transition: 0.2s ease;
+}

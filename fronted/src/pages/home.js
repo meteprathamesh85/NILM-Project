@@ -1,6 +1,7 @@
 //import React, { useEffect, useState } from 'react'
-import React, { useEffect } from 'react'
-
+import React, { useEffect, useState } from 'react'
+import { io } from "socket.io-client";
+import PowerGraph from '../components/PowerGraph';
 
 //components
 import ApplianceDetails from '../components/applianceDetails';
@@ -13,20 +14,44 @@ const Home = () => {
     //const[workouts, setWorkouts] = useState(null);  
     const { appliances, dispatch } = useApplianceContext();
 
-useEffect(() => {
-    const fetchappliances = async () => {
-        const response = await fetch('http://localhost:4000/api/appliances');
-        const data = await response.json();
-        // Handle the fetched data
-        if (response.ok) {
-            //useState
-            //setWorkouts(data);
+    const [graphData, setGraphData] = useState([]);
+    console.log(graphData);
 
-            dispatch({ type: 'SET_APPLIANCES', payload: data });
-        }
-      }
-    fetchappliances();
-  }, [dispatch]);
+
+
+useEffect(() => {
+  // ✅ Fetch existing data
+  const fetchAppliances = async () => {
+    const response = await fetch("http://localhost:4000/api/appliances");
+    const json = await response.json();
+
+    if (response.ok) {
+      dispatch({ type: "SET_APPLIANCES", payload: json });
+    }
+  };
+
+  fetchAppliances();
+
+  // ✅ Socket connection
+
+  const socket = io("http://localhost:4000");
+
+  socket.on("new_data", (data) => {
+
+    // update graph
+    setGraphData((prev) => [
+      ...prev.slice(-20),
+     {
+    power: Number(data.power),   // 🔥 FIX HERE
+    time: new Date().toLocaleTimeString()
+  }
+]);
+    // update list
+    dispatch({ type: "CREATE_APPLIANCE", payload: data });
+  });
+
+  return () => socket.disconnect();
+}, [dispatch]);
 
 
   return (
@@ -41,6 +66,15 @@ useEffect(() => {
         <ApplianceDetails key={appliance._id} appliance={appliance} />
       ))}
     </div>
+
+    <div className="graph-container">
+  <h2>Power Consumption</h2>
+
+  <div className="graph-box">
+    <PowerGraph data={graphData} />
+  </div>
+</div>
+  
   </div>
 
   {/* RIGHT SIDE */}
@@ -51,5 +85,6 @@ useEffect(() => {
 </div>
   )
 }
+
 
 export default Home

@@ -8,15 +8,15 @@ const applianceSchema = new Schema({
     required: true
   },
   voltage: {
-    type: String,
+    type: Number,
     required: true
   },
   current: {
-    type: String,
+    type: Number,
     required: true
   },
   power: {
-    type: String,
+    type: Number,
     required: true
   },
   status: {

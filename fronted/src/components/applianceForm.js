@@ -3,7 +3,7 @@ import { ApplianceContext } from '../context/ApplainceContext';
 
 export const ApplianceForm = () => {
 
-    const { dispatch } = useContext(ApplianceContext);
+    const { dispatch } = useContext(ApplianceContext); // you can keep it (optional)
 
     const [title, setTitle] = useState('');
     const [voltage, setVoltage] = useState('');
@@ -31,8 +31,10 @@ export const ApplianceForm = () => {
         } else {
             setError(null);
 
-            dispatch({ type: 'CREATE_APPLIANCE', payload: json });
+            // ❌ REMOVE THIS LINE (IMPORTANT)
+            // dispatch({ type: 'CREATE_APPLIANCE', payload: json });
 
+            // ✅ reset form
             setTitle('');
             setVoltage('');
             setCurrent('');
@@ -49,27 +51,31 @@ export const ApplianceForm = () => {
                 placeholder="Title"
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
+                name="title"
             />
 
             <input
-                type="text"
+                type="number"
                 placeholder="Voltage"
                 value={voltage}
                 onChange={(e) => setVoltage(e.target.value)}
+                name="voltage"
             />
 
             <input
-                type="text"
+                type="number"
                 placeholder="Current"
                 value={current}
                 onChange={(e) => setCurrent(e.target.value)}
+                name="current"
             />
 
             <input
-                type="text"
+                type="number"
                 placeholder="Power"
                 value={power}
                 onChange={(e) => setPower(e.target.value)}
+                name="power"
             />
 
             <button>Add Appliance</button>
