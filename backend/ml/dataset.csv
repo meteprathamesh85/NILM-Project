@@ -1,0 +1,4 @@
+voltage,current,power,apparent_power,Appliance
+230,0.1,23,16,charger
+230,0.2,46,32,bulb
+230,0.8,184,130,laptop

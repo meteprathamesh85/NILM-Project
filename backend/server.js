@@ -4,58 +4,52 @@ const mongoose = require('mongoose');
 const cors = require('cors');
 const http = require('http');
 const { Server } = require('socket.io');
+const trainRoute = require("./routes/train");
+const cron = require("node-cron");
 
-const applianceRoutes = require('./routes/Appliance');
+const predictionRoute = require("./routes/prediction");
 
 dotenv.config();
 
 const app = express();
 const PORT = process.env.PORT || 4000;
 
-// ✅ middleware
 app.use(cors());
 app.use(express.json());
+app.use("/train", trainRoute);
 
-app.use((req, res, next) => {
-  console.log(`${req.method} ${req.url}`);
-  next();
+// every 10 minutes
+cron.schedule("*/10 * * * *", () => {
+  console.log("⏳ Auto retraining...");
+  // call internal API
+  require("axios").post("http://localhost:4000/train");
 });
 
-// ✅ routes
-app.use('/api/appliances', applianceRoutes);
+// ✅ ONLY THIS ROUTE
+app.use("/predict", predictionRoute);
 
-app.get('/', (req, res) => {
-  res.json({ message: "API is running" });
-});
-
-// ✅ create server for socket
 const server = http.createServer(app);
 
 const io = new Server(server, {
   cors: {
-    origin: ["http://localhost:3000", "http://10.253.50.152:3000"]
+    origin: "*"
   }
 });
 
-io.on('connection', (socket) => {
-  console.log('Client connected:', socket.id);
+app.set("io", io);
 
-  socket.on('disconnect', () => {
-    console.log('Client disconnected:', socket.id);
-  });
+io.on("connection", (socket) => {
+  console.log("Frontend connected:", socket.id);
 });
 
-// 🔥 make io accessible in routes
-app.set('io', io); // 🔥 important
-
-// ✅ connect DB + start server
 mongoose.connect(process.env.MONGO_URI)
 .then(() => {
+  console.log("✅ MongoDB Connected");
+
   server.listen(PORT, () => {
-    console.log(`🚀 Server running on http://localhost:${PORT}  & connect to our db`);
+    console.log(`🚀 Server running at http://localhost:${PORT}`);
   });
 })
 .catch((err) => {
-  console.log("❌ MongoDB connection error:");
-  console.log(err.message);
+  console.log("MongoDB Error:", err);
 });

@@ -16,12 +16,21 @@ export const applianceReducer = (state, action) => {
                     appliances: [action.payload, ...state.appliances]
                 };
                 case 'UPDATE_APPLIANCE':
-                return {
-                    ...state,
-                    appliances: state.appliances.map((a) =>
-                        a._id === action.payload._id ? action.payload : a
-                    )
-                };
+                  const exists = state.appliances.find(a => a._id === action.payload._id);
+
+                     if (exists) {
+                        return {
+                          ...state,
+                         appliances: state.appliances.map(a =>
+                           a._id === action.payload._id ? action.payload : a
+                             )
+                           };
+                         } else {
+                          return {
+                           ...state,
+                            appliances: [action.payload, ...state.appliances]
+                           };
+                      }
 
         default:
             return state;

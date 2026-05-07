@@ -1,11 +1,12 @@
 import { LineChart, Line, XAxis, YAxis, Tooltip, CartesianGrid } from 'recharts';
 
 const PowerGraph = ({ data }) => {
+  console.log("GRAPH DATA:", data);
 
-  const chartData = data.map((item) => ({
-    time: new Date(item.createdAt).toLocaleTimeString(),
-    power: item.power
-  }));
+  const chartData = data.map(item => ({
+  time: item.time,
+  power: item.power
+}));
 
   return (
     <LineChart width={600} height={300} data={chartData}>

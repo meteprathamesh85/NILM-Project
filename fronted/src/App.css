@@ -36,13 +36,3 @@
     transform: rotate(360deg);
   }
 }
-
-.status-on {
-  color: green;
-  font-weight: bold;
-}
-
-.status-off {
-  color: red;
-  font-weight: bold;
-}

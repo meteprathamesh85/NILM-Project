@@ -1,23 +1,24 @@
-import React from 'react'
-
-export const ApplianceDetails = ({ appliance }) => {
+const ApplianceDetails = ({ appliance }) => {
 
   return (
-    <div className='appliance-details'>
-      <h4>{appliance.title}</h4>
+    <div className="card">
 
-      <p><strong>Voltage:</strong> {appliance.voltage}</p>
-      <p><strong>Current:</strong> {appliance.current}</p>
-      <p><strong>Power:</strong> {appliance.power}</p>
+      <div className="card-header">
+        <h3>{appliance.title}</h3>
 
-      <p> 
-        <span className={appliance.status === 'ON' ? 'status-on' : 'status-off'}>
+        <span className={
+          appliance.status === "ON" ? "status on" : "status off"
+        }>
           {appliance.status}
         </span>
-      </p>
+      </div>
+
+      <p>Voltage: {appliance.voltage} V</p>
+      <p>Current: {appliance.current} A</p>
+      <p>Power: {appliance.power} W</p>
 
     </div>
-  )
-}
+  );
+};
 
-export default ApplianceDetails
+export default ApplianceDetails;
