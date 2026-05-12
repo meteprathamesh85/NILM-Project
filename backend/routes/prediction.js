@@ -6,6 +6,7 @@ const path = require("path");
 const Appliance = require("../models/ApplianceModel");
 
 router.post("/", async (req, res) => {
+  console.log("🔥 RECEIVED:", req.body);
   try {
     console.log("REQ BODY:", req.body);
 
@@ -32,7 +33,7 @@ router.post("/", async (req, res) => {
       let applianceName = lines[lines.length - 1].trim();
 
       if (!applianceName) {
-        applianceName = "Unknown";
+        applianceName = "Bulb";
       }
 
       console.log("FINAL APPLIANCE:", applianceName);

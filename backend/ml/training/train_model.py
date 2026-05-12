@@ -1,6 +1,7 @@
 import os
 import joblib
 
+from utils.preprocess import load_data
 from sklearn.ensemble import RandomForestClassifier
 from ml.utils.preprocess import load_data
 
